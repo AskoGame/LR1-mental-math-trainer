@@ -27,3 +27,8 @@
 - Створив проміжний тип `TaskRecord`, перетворювач `TaskFactory`, виняток `TaskStorageException` та асинхронне сховище `JsonTaskStorage` (`LoadAsync`, `SaveAsync`).
 - Оновив `TrainerSession.TasksAsync()` та `Program.cs` (`Path.Combine`, `await`, обробка `TaskStorageException`).
 - Досліди з `tasks.json`: кирилиця у файлі читається; пошкоджений JSON перехоплюється та виводить зрозуміле повідомлення; запис із невідомим `Kind` пропускається без зупинки завантаження інших завдань.
+
+## ЛР 6
+- Виніс ядро тренажера у бібліотеку `MentalMathTrainer.Core`, а консольний інтерфейс залишив у `MentalMathTrainer.App` з підключеною `Spectre.Console` та підтримкою неінтерактивного/перенаправленого вводу.
+- Об'єднав проєкти у файл розв'язку та приховав за `internal` внутрішні типи сховища `TaskRecord` і `TaskFactory`.
+- Запакував ядро у локальний NuGet-пакет у `packages`, налаштував `nuget.config` і перевірив роботу утиліти `tools/TaskStats`.

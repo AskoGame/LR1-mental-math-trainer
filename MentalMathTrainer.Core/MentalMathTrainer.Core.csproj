@@ -4,6 +4,15 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <PackageId>Bukhovets.MentalMathTrainer.Core</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Andrii Bukhovets</Authors>
+    <Description>Ядро тренажера усного рахунку.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
 </Project>
