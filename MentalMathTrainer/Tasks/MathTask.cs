@@ -1,25 +1,26 @@
 namespace MentalMathTrainer.Tasks;
 
-public class MathTask
+public abstract class MathTask
 {
     public int Id { get; set; }
     public string Prompt { get; set; } = "";
-    public string Answer { get; set; } = "";
     public string Topic { get; set; } = "Усний рахунок";
 
-    public MathTask()
+    protected MathTask()
     {
     }
 
-    public MathTask(int id, string prompt, string answer)
+    protected MathTask(int id, string prompt)
     {
         Id = id;
         Prompt = prompt;
-        Answer = answer;
     }
 
-    public bool Check(string given) =>
-        string.Equals(given.Trim(), Answer.Trim(), StringComparison.CurrentCultureIgnoreCase);
+    public abstract bool Check(string given);
+
+    public abstract string CorrectAnswer { get; }
+
+    public virtual string InputHint => "Ваша відповідь";
 
     public override string ToString() => $"#{Id} [{Topic}] {Prompt}";
 }
