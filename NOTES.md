@@ -42,3 +42,8 @@
 - Створив тестовий проєкт `MentalMathTrainer.Tests` (xUnit), підключив `MentalMathTrainer.Core` і додав проєкт до розв'язку.
 - Написав тести для `IntegerTask`, `FractionTask`, `PercentTask`, `SequentialTaskOrder`, `TrainerSession` та асинхронного збереження/читання/обробки пошкодженого JSON у `JsonTaskStorage`.
 - Перевірив проходження всіх тестів через `dotnet test`.
+
+## ЛР 9
+- Створив віконний застосунок `MentalMathTrainer.Desktop` на Avalonia UI (MVVM-шаблон), підключив бібліотеку `MentalMathTrainer.Core`, адаптував проєкт під `.NET 10` (`net10.0`) та додав його до розв'язку.
+- Реалізував у вікні (`Views/MainWindow.axaml` та `Views/MainWindow.axaml.cs`) проходження завдань із підтримкою різних типів відповідей, підказок, підрахунку підсумку та списку помилок поверх того самого ядра без зміни бізнес-логіки.
+- Перевірив збирання розв'язку, проходження тестів і запуск віконного інтерфейсу.

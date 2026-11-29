@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="MentalMathTrainer.App/MentalMathTrainer.App.csproj" />
   <Project Path="MentalMathTrainer.Core/MentalMathTrainer.Core.csproj" />
+  <Project Path="MentalMathTrainer.Desktop/MentalMathTrainer.Desktop.csproj" />
   <Project Path="MentalMathTrainer.Tests/MentalMathTrainer.Tests.csproj" />
 </Solution>
