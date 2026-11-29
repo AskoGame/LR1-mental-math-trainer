@@ -37,3 +37,8 @@
 - Додав `publish/` у `.gitignore`, щоб результати публікації не засмічували репозиторій.
 - Виконав публікацію `MentalMathTrainer.App` у конфігурації `Release` під `linux-x64`, `osx-arm64` та `win-x64` і перевірив запуск зібраного бінарника під Windows.
 - Описав у `README.md` кроки публікації та запуску під три операційні системи.
+
+## ЛР 8
+- Створив тестовий проєкт `MentalMathTrainer.Tests` (xUnit), підключив `MentalMathTrainer.Core` і додав проєкт до розв'язку.
+- Написав тести для `IntegerTask`, `FractionTask`, `PercentTask`, `SequentialTaskOrder`, `TrainerSession` та асинхронного збереження/читання/обробки пошкодженого JSON у `JsonTaskStorage`.
+- Перевірив проходження всіх тестів через `dotnet test`.
