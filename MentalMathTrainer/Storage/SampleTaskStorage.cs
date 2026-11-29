@@ -2,10 +2,8 @@ using MentalMathTrainer.Tasks;
 
 namespace MentalMathTrainer.Storage;
 
-public class SampleTaskStorage : ITaskStorage
+public class SampleTaskStorage
 {
-    public List<MathTask> Load() => Tasks();
-
     public static List<MathTask> Tasks() => new()
     {
         new IntegerTask(1, "Скільки буде 24 + 38?", 62, "Цілі числа"),

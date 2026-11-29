@@ -19,7 +19,8 @@ public class TrainerSession
 
     public string OrderName => order.Name;
 
-    public List<MathTask> Tasks() => order.Order(storage.Load());
+    public async Task<List<MathTask>> TasksAsync() =>
+        order.Order(await storage.LoadAsync());
 
     public bool Answer(MathTask task, string given)
     {

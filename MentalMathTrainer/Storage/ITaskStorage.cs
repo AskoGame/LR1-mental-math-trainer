@@ -4,5 +4,7 @@ namespace MentalMathTrainer.Storage;
 
 public interface ITaskStorage
 {
-    List<MathTask> Load();
+    Task<List<MathTask>> LoadAsync();
+
+    Task SaveAsync(List<MathTask> tasks);
 }

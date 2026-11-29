@@ -24,6 +24,26 @@ public class PercentTask : MathTask
         Topic = topic;
     }
 
+    public override string Kind => "percent";
+
+    public override void WriteData(IDictionary<string, string> data)
+    {
+        data["expectedResult"] = ExpectedResult.ToString(CultureInfo.InvariantCulture);
+        data["tolerance"] = Tolerance.ToString(CultureInfo.InvariantCulture);
+    }
+
+    public override void ReadData(IReadOnlyDictionary<string, string> data)
+    {
+        ExpectedResult = ReadDouble(data, "expectedResult");
+        Tolerance = ReadDouble(data, "tolerance");
+    }
+
+    private static double ReadDouble(IReadOnlyDictionary<string, string> data, string key) =>
+        data.TryGetValue(key, out var text)
+        && double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
+            ? value
+            : 0;
+
     public override bool Check(string given)
     {
         var cleaned = given.Trim().TrimEnd('%').Trim();
@@ -50,3 +70,4 @@ public class PercentTask : MathTask
         double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value)
         || double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
 }
+

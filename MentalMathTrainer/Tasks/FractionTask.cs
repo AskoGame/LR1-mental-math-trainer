@@ -30,6 +30,40 @@ public class FractionTask : MathTask
         hints.AddRange(extraHints);
     }
 
+public override string Kind => "fraction";
+
+    public override void WriteData(IDictionary<string, string> data)
+    {
+        data["numerator"] = Numerator.ToString(CultureInfo.InvariantCulture);
+        data["denominator"] = Denominator.ToString(CultureInfo.InvariantCulture);
+
+        foreach (var hint in hints)
+        {
+            if (hint.Contains(';'))
+                throw new InvalidOperationException($"Підказка «{hint}» містить ';'.");
+        }
+
+        if (hints.Count > 0)
+            data["hints"] = string.Join(';', hints);
+    }
+
+    public override void ReadData(IReadOnlyDictionary<string, string> data)
+    {
+        Numerator = ReadInt(data, "numerator");
+        var den = ReadInt(data, "denominator");
+        Denominator = den == 0 ? 1 : den;
+
+        hints.Clear();
+        if (data.TryGetValue("hints", out var rawHints))
+            hints.AddRange(rawHints.Split(';', StringSplitOptions.RemoveEmptyEntries));
+    }
+
+    private static int ReadInt(IReadOnlyDictionary<string, string> data, string key) =>
+        data.TryGetValue(key, out var text)
+        && int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var number)
+            ? number
+            : 0;
+
     public override bool Check(string given)
     {
         var text = given.Trim();

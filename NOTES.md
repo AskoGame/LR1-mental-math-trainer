@@ -21,3 +21,9 @@
 - Описав інтерфейс сховища `ITaskStorage` і тимчасову реалізацію `SampleTaskStorage`.
 - Створив ядро сеансу `TrainerSession` (без `Console`), яке отримує залежності через конструктор, накопичує `SessionSummary` оператором `+` і зберігає список помилок (`IReadOnlyList<MathTask>`).
 - Якби ядро саме створювало порядок перебору замість отримання залежності ззовні, довелося б змінювати сам клас ядра `TrainerSession` (і потенційно місця його створення), порушуючи межу між ядром і налаштуванням сценарію. При заміні стратегії через `ITaskOrder` у цій роботі змінився лише 1 рядок у `Program.cs`.
+
+## ЛР 5
+- Додав до `MathTask` абстрактні члени `Kind`, `WriteData` та `ReadData` і реалізував їх у `IntegerTask`, `FractionTask` та `PercentTask` із записом/читанням чисел через `CultureInfo.InvariantCulture`.
+- Створив проміжний тип `TaskRecord`, перетворювач `TaskFactory`, виняток `TaskStorageException` та асинхронне сховище `JsonTaskStorage` (`LoadAsync`, `SaveAsync`).
+- Оновив `TrainerSession.TasksAsync()` та `Program.cs` (`Path.Combine`, `await`, обробка `TaskStorageException`).
+- Досліди з `tasks.json`: кирилиця у файлі читається; пошкоджений JSON перехоплюється та виводить зрозуміле повідомлення; запис із невідомим `Kind` пропускається без зупинки завантаження інших завдань.
