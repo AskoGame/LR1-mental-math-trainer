@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MentalMathTrainer.App/MentalMathTrainer.App.csproj" />
+  <Project Path="MentalMathTrainer.Core/MentalMathTrainer.Core.csproj" />
+</Solution>

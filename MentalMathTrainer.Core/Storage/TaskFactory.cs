@@ -2,7 +2,7 @@ using MentalMathTrainer.Tasks;
 
 namespace MentalMathTrainer.Storage;
 
-public static class TaskFactory
+internal static class TaskFactory
 {
     public static MathTask? Create(string kind) => kind switch
     {

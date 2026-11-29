@@ -1,6 +1,6 @@
 namespace MentalMathTrainer.Storage;
 
-public class TaskRecord
+internal class TaskRecord
 {
     public int Id { get; set; }
     public string Kind { get; set; } = "";
